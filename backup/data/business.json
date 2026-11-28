@@ -1,0 +1,16 @@
+{
+  "id": "FAI-9842",
+  "name": "Apex Digital Solutions",
+  "category": "SaaS & Technology",
+  "status": "Active Enterprise",
+  "monthly_revenue": 84500,
+  "monthly_expenses": 32000,
+  "operating_costs": 16200,
+  "industry_avg_margin": 35,
+  "rd_spend_quarterly": 50000,
+  "rd_credit_rate": 0.25,
+  "rd_credit_cap": 12500,
+  "dso_days": 42,
+  "early_payment_uplift_pct": 18,
+  "updated_at": null
+}

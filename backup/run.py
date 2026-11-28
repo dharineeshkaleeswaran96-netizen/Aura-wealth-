@@ -1,0 +1,8 @@
+"""Entry point: python run.py  ->  http://127.0.0.1:5000"""
+from backend import config
+from backend.app import create_app
+
+app = create_app()
+
+if __name__ == "__main__":
+    app.run(host=config.HOST, port=config.PORT, debug=config.DEBUG)

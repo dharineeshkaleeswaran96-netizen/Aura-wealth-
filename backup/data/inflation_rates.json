@@ -1,0 +1,13 @@
+{
+  "as_of": "Approximate default rates for illustration. Replace with the latest official CPI figures.",
+  "countries": {
+    "IN": {"name": "India", "rate": 4.5},
+    "US": {"name": "United States", "rate": 2.9},
+    "GB": {"name": "United Kingdom", "rate": 3.4},
+    "EU": {"name": "Euro area", "rate": 2.2},
+    "CA": {"name": "Canada", "rate": 2.0},
+    "AU": {"name": "Australia", "rate": 2.8},
+    "SG": {"name": "Singapore", "rate": 1.8},
+    "AE": {"name": "United Arab Emirates", "rate": 2.0}
+  }
+}

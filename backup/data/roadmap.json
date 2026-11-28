@@ -1,0 +1,14 @@
+[
+  {"id": "invoicing", "phase": 1, "title": "Automate Invoicing",
+   "description": "Integrated automated gateway to reduce billing friction and payment delays.",
+   "status": "completed", "date": "Oct 12"},
+  {"id": "overhead", "phase": 2, "title": "Overhead Rationalization",
+   "description": "Trimmed redundant subscription stack and optimized cloud infrastructure.",
+   "status": "completed", "date": "Nov 04"},
+  {"id": "buffer", "phase": 3, "title": "Working Capital Buffer",
+   "description": "Establish a 3-month operating reserve in high-yield corporate treasury accounts.",
+   "status": "active", "date": "Dec 15"},
+  {"id": "expansion", "phase": 4, "title": "Expansion & Acquisition",
+   "description": "Leverage retained earnings for strategic bolt-on acquisition in Q1.",
+   "status": "planned", "date": "Jan 2027"}
+]

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Wealth</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="material-symbols-outlined brand-mark">verified</span>
+      <span>AURA WEALTH</span>
+    </div>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#/dashboard" data-route="dashboard"><span class="material-symbols-outlined">dashboard</span><span class="nav-text">Dashboard</span></a>
+      <a href="#/currency" data-route="currency"><span class="material-symbols-outlined">currency_exchange</span><span class="nav-text">Currency Converter</span></a>
+      <a href="#/inflation" data-route="inflation"><span class="material-symbols-outlined">trending_down</span><span class="nav-text">Inflation Calculator</span></a>
+      <a href="#/sip" data-route="sip"><span class="material-symbols-outlined">calculate</span><span class="nav-text">SIP Calculator</span></a>
+      <a href="#/investments" data-route="investments"><span class="material-symbols-outlined">account_balance</span><span class="nav-text">Investment Management</span></a>
+    </nav>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <h1 id="page-title">Dashboard</h1>
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-notifications" aria-label="Notifications"><span class="material-symbols-outlined">notifications</span></button>
+        <div class="avatar" aria-hidden="true"><span class="material-symbols-outlined">person</span></div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ DASHBOARD ============ -->
+      <section data-page="dashboard">
+      <!-- Business status bar -->
+      <section class="card hero">
+        <div class="hero-left">
+          <div class="hero-icon"><span class="material-symbols-outlined">storefront</span></div>
+          <div>
+            <div class="badges">
+              <span class="badge" id="display-status">Active Enterprise</span>
+              <span class="badge muted" id="display-id">ID: —</span>
+            </div>
+            <h2 id="display-business-name">Loading…</h2>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="category-box">
+            <span class="label">Category</span>
+            <span id="display-category">—</span>
+          </div>
+          <button class="btn primary" id="btn-update" type="button">
+            <span class="material-symbols-outlined">tune</span>Update Financials
+          </button>
+        </div>
+      </section>
+
+      <!-- KPI cards -->
+      <section class="kpi-grid">
+        <article class="card kpi">
+          <div class="kpi-head"><span class="kpi-label">Total Revenue</span><span class="kpi-icon material-symbols-outlined">trending_up</span></div>
+          <div class="kpi-value" id="metric-revenue">—</div>
+          <div class="note" id="metric-revenue-note"></div>
+        </article>
+        <article class="card kpi">
+          <div class="kpi-head"><span class="kpi-label">Total Expenses</span><span class="kpi-icon material-symbols-outlined">trending_down</span></div>
+          <div class="kpi-value" id="metric-expenses">—</div>
+          <div class="note" id="metric-expenses-note"></div>
+        </article>
+        <article class="card kpi">
+          <div class="kpi-head"><span class="kpi-label">Net Profit</span><span class="kpi-icon material-symbols-outlined">account_balance_wallet</span></div>
+          <div class="kpi-value" id="metric-profit">—</div>
+          <div class="note" id="metric-profit-note"></div>
+        </article>
+        <article class="card kpi">
+          <div class="kpi-head"><span class="kpi-label">Profit Margin</span><span class="kpi-icon material-symbols-outlined">pie_chart</span></div>
+          <div class="kpi-value" id="metric-margin">—</div>
+          <div class="note" id="metric-margin-note"></div>
+        </article>
+      </section>
+
+      <!-- Inputs + charts -->
+      <section class="panel-grid">
+        <form class="card form-card" id="advisor-form" novalidate>
+          <h3 class="section-title"><span class="material-symbols-outlined">tune</span>Financial Parameters</h3>
+
+          <div class="field">
+            <label for="input-name">Business Name</label>
+            <input class="input" id="input-name" type="text" maxlength="80" placeholder="Enter business name" />
+            <span class="field-error" id="err-name"></span>
+          </div>
+
+          <div class="field">
+            <label for="input-category">Business Category</label>
+            <select class="input" id="input-category"></select>
+            <span class="field-error" id="err-category"></span>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="input-revenue">Monthly Revenue ($)</label>
+              <input class="input" id="input-revenue" type="number" min="0" step="any" inputmode="decimal" />
+              <span class="field-error" id="err-revenue"></span>
+            </div>
+            <div class="field">
+              <label for="input-expenses">Monthly Expenses ($)</label>
+              <input class="input" id="input-expenses" type="number" min="0" step="any" inputmode="decimal" />
+              <span class="field-error" id="err-expenses"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="input-operating">Operating Costs (Fixed/Overhead) ($)</label>
+            <input class="input" id="input-operating" type="number" min="0" step="any" inputmode="decimal" />
+            <span class="field-error" id="err-operating"></span>
+          </div>
+
+          <button class="btn primary block" id="btn-run" type="submit">
+            <span class="material-symbols-outlined">bolt</span>Run AI Financial Diagnostic
+          </button>
+        </form>
+
+        <div class="stack">
+          <section class="card">
+            <div class="chart-head">
+              <div>
+                <h3>Revenue vs Expenses Stream</h3>
+                <p>6-Month Trailing Financial Velocity</p>
+              </div>
+              <div class="legend">
+                <span><i class="dot rev"></i>Revenue</span>
+                <span><i class="dot exp"></i>Expenses</span>
+              </div>
+            </div>
+            <div class="chart" id="chart" role="img" aria-label="Revenue versus expenses for the last six months"></div>
+          </section>
+
+          <section class="card breakeven">
+            <div class="breakeven-left">
+              <div class="be-icon"><span class="material-symbols-outlined">balance</span></div>
+              <div>
+                <h4>Break-Even Analysis Target</h4>
+                <p>Minimum monthly revenue required to cover fixed overhead &amp; variable costs.</p>
+              </div>
+            </div>
+            <div class="breakeven-right">
+              <div class="breakeven-amount" id="breakeven-amount">—</div>
+              <div class="breakeven-note" id="breakeven-note"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Recommendations -->
+      <section class="suggestion-grid" id="suggestions"></section>
+
+      <!-- Roadmap -->
+      <section class="card">
+        <div class="roadmap-head">
+          <div>
+            <h3 class="section-title"><span class="material-symbols-outlined">route</span>Actionable Business Improvement Roadmap</h3>
+            <p>FINWISE AI prioritized milestones for the next 90 days to maximize enterprise valuation.</p>
+          </div>
+          <span class="pill" id="roadmap-progress"></span>
+        </div>
+        <div class="steps" id="roadmap"></div>
+      </section>
+    
+      </section>
+
+      <!-- ============ CURRENCY CONVERTER ============ -->
+      <section data-page="currency" hidden>
+        <div class="page-intro">
+          <h2>Currency Converter</h2>
+          <p>Convert between currencies. Live rates are used when internet is available; otherwise sample rates are shown.</p>
+        </div>
+        <div class="panel-grid">
+          <form class="card form-card" id="cur-form" novalidate>
+            <h3 class="section-title"><span class="material-symbols-outlined">currency_exchange</span>Convert</h3>
+            <div class="field">
+              <label for="cur-amount">Amount</label>
+              <input class="input" id="cur-amount" name="amount" type="number" min="0" step="any" value="1000" />
+              <span class="field-error" data-error-for="amount"></span>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="cur-from">From</label>
+                <select class="input" id="cur-from" name="from"></select>
+                <span class="field-error" data-error-for="from"></span>
+              </div>
+              <div class="field">
+                <label for="cur-to">To</label>
+                <select class="input" id="cur-to" name="to"></select>
+                <span class="field-error" data-error-for="to"></span>
+              </div>
+            </div>
+            <button class="btn ghost block" id="cur-swap" type="button"><span class="material-symbols-outlined">swap_vert</span>Swap currencies</button>
+            <button class="btn primary block" id="cur-submit" type="submit"><span class="material-symbols-outlined">sync_alt</span>Convert</button>
+          </form>
+          <div class="stack">
+            <section class="card">
+              <p class="muted-text">Converted amount</p>
+              <div class="result-big" id="cur-result">—</div>
+              <p class="muted-text result-line" id="cur-rate-line"></p>
+              <p class="disclaimer" id="cur-source"></p>
+            </section>
+            <section class="card">
+              <h3 class="section-title" id="cur-rates-title">Rates</h3>
+              <div class="table-wrap">
+                <table class="data">
+                  <thead><tr><th>Code</th><th>Currency</th><th class="num">Rate</th></tr></thead>
+                  <tbody id="cur-rates-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ INFLATION CALCULATOR ============ -->
+      <section data-page="inflation" hidden>
+        <div class="page-intro">
+          <h2>Inflation Calculator</h2>
+          <p>See what a sum of money costs in future and how much purchasing power it loses.</p>
+        </div>
+        <div class="panel-grid">
+          <form class="card form-card" id="inf-form" novalidate>
+            <h3 class="section-title"><span class="material-symbols-outlined">trending_down</span>Inputs</h3>
+            <div class="field">
+              <label for="inf-amount">Amount today (₹)</label>
+              <input class="input" id="inf-amount" name="amount" type="number" min="1" step="any" value="100000" />
+              <span class="field-error" data-error-for="amount"></span>
+            </div>
+            <div class="field">
+              <label for="inf-country">Country (default inflation rate)</label>
+              <select class="input" id="inf-country" name="country"></select>
+              <span class="field-error" data-error-for="country"></span>
+            </div>
+            <div class="field">
+              <label for="inf-rate">Custom inflation rate (% per year, optional)</label>
+              <input class="input" id="inf-rate" name="rate" type="number" min="-5" max="100" step="any" placeholder="Leave blank to use country default" />
+              <span class="field-error" data-error-for="rate"></span>
+            </div>
+            <div class="field">
+              <label for="inf-years">Time period (years)</label>
+              <input class="input" id="inf-years" name="years" type="number" min="1" max="100" step="1" value="10" />
+              <span class="field-error" data-error-for="years"></span>
+            </div>
+            <button class="btn primary block" id="inf-submit" type="submit"><span class="material-symbols-outlined">calculate</span>Calculate</button>
+            <p class="disclaimer" id="inf-source"></p>
+          </form>
+          <div class="stack">
+            <div class="kpi-grid-3">
+              <article class="card kpi">
+                <div class="kpi-head"><span class="kpi-label">Future cost of the same goods</span></div>
+                <div class="kpi-value" id="inf-cost">—</div>
+              </article>
+              <article class="card kpi">
+                <div class="kpi-head"><span class="kpi-label">Purchasing power of today's amount</span></div>
+                <div class="kpi-value" id="inf-power">—</div>
+              </article>
+              <article class="card kpi">
+                <div class="kpi-head"><span class="kpi-label">Value lost to inflation</span></div>
+                <div class="kpi-value negative" id="inf-lost">—</div>
+              </article>
+            </div>
+            <p class="muted-text result-line" id="inf-rate-used"></p>
+            <section class="card">
+              <h3 class="section-title">Year-by-year</h3>
+              <div class="table-wrap">
+                <table class="data">
+                  <thead><tr><th>Year</th><th class="num">Cost of same goods</th><th class="num">Purchasing power</th><th class="num">Value lost</th></tr></thead>
+                  <tbody id="inf-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SIP CALCULATOR ============ -->
+      <section data-page="sip" hidden>
+        <div class="page-intro">
+          <h2>SIP Calculator</h2>
+          <p>Estimate the value of regular monthly investments with compounding, optionally increasing each year.</p>
+        </div>
+        <div class="panel-grid">
+          <form class="card form-card" id="sip-form" novalidate>
+            <h3 class="section-title"><span class="material-symbols-outlined">calculate</span>Inputs</h3>
+            <div class="field">
+              <label for="sip-monthly">Monthly investment (₹)</label>
+              <input class="input" id="sip-monthly" name="monthly" type="number" min="1" step="any" value="10000" />
+              <span class="field-error" data-error-for="monthly"></span>
+            </div>
+            <div class="field">
+              <label for="sip-return">Expected annual return (%)</label>
+              <input class="input" id="sip-return" name="return_rate" type="number" min="0" max="50" step="any" value="12" />
+              <span class="field-error" data-error-for="return_rate"></span>
+            </div>
+            <div class="field">
+              <label for="sip-years">Time period (years)</label>
+              <input class="input" id="sip-years" name="years" type="number" min="1" max="100" step="1" value="10" />
+              <span class="field-error" data-error-for="years"></span>
+            </div>
+            <div class="field">
+              <label for="sip-stepup">Annual step-up in SIP (%, optional)</label>
+              <input class="input" id="sip-stepup" name="step_up" type="number" min="0" max="100" step="any" value="0" />
+              <span class="field-error" data-error-for="step_up"></span>
+            </div>
+            <button class="btn primary block" id="sip-submit" type="submit"><span class="material-symbols-outlined">calculate</span>Calculate</button>
+          </form>
+          <div class="stack">
+            <div class="kpi-grid-3">
+              <article class="card kpi">
+                <div class="kpi-head"><span class="kpi-label">Total invested</span></div>
+                <div class="kpi-value" id="sip-invested">—</div>
+              </article>
+              <article class="card kpi">
+                <div class="kpi-head"><span class="kpi-label">Estimated value</span></div>
+                <div class="kpi-value positive" id="sip-value">—</div>
+              </article>
+              <article class="card kpi">
+                <div class="kpi-head"><span class="kpi-label">Estimated gains</span></div>
+                <div class="kpi-value" id="sip-gains">—</div>
+                <div class="note" id="sip-return-pct"></div>
+              </article>
+            </div>
+            <p class="muted-text result-line" id="sip-summary"></p>
+            <section class="card">
+              <div class="chart-head">
+                <div><h3>Growth over time</h3><p>Value compared with amount invested</p></div>
+                <div class="legend"><span><i class="dot rev"></i>Value</span><span><i class="dot exp"></i>Invested</span></div>
+              </div>
+              <div class="chart sip-chart" id="sip-chart" role="img" aria-label="Growth of SIP over time"></div>
+            </section>
+            <section class="card">
+              <h3 class="section-title">Year-by-year</h3>
+              <div class="table-wrap">
+                <table class="data">
+                  <thead><tr><th>Year</th><th class="num">Invested</th><th class="num">Value</th><th class="num">Gains</th></tr></thead>
+                  <tbody id="sip-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ INVESTMENT MANAGEMENT ============ -->
+      <section data-page="investments" hidden>
+        <div class="page-intro">
+          <h2>Investment Management</h2>
+          <p>Track your holdings, update prices and see how your portfolio is allocated. Figures are in ₹.</p>
+        </div>
+        <div class="kpi-grid">
+          <article class="card kpi">
+            <div class="kpi-head"><span class="kpi-label">Total invested</span></div>
+            <div class="kpi-value" id="inv-invested">—</div>
+          </article>
+          <article class="card kpi">
+            <div class="kpi-head"><span class="kpi-label">Current value</span></div>
+            <div class="kpi-value positive" id="inv-value">—</div>
+          </article>
+          <article class="card kpi">
+            <div class="kpi-head"><span class="kpi-label">Total gain / loss</span></div>
+            <div class="kpi-value" id="inv-gain">—</div>
+            <div class="note" id="inv-gain-pct"></div>
+          </article>
+          <article class="card kpi">
+            <div class="kpi-head"><span class="kpi-label">Asset types</span></div>
+            <div class="kpi-value" id="inv-types-count">—</div>
+          </article>
+        </div>
+        <div class="panel-grid">
+          <section class="card">
+            <h3 class="section-title"><span class="material-symbols-outlined">donut_small</span>Allocation</h3>
+            <div id="inv-allocation"></div>
+          </section>
+          <form class="card" id="inv-form" novalidate>
+            <h3 class="section-title"><span class="material-symbols-outlined">add_circle</span>Add holding</h3>
+            <div class="inline-form">
+              <div class="field">
+                <label for="inv-name">Name</label>
+                <input class="input" id="inv-name" name="name" type="text" maxlength="60" placeholder="e.g. Infosys" />
+                <span class="field-error" data-error-for="name"></span>
+              </div>
+              <div class="field">
+                <label for="inv-symbol">Symbol (optional)</label>
+                <input class="input" id="inv-symbol" name="symbol" type="text" maxlength="15" placeholder="INFY" />
+                <span class="field-error" data-error-for="symbol"></span>
+              </div>
+              <div class="field">
+                <label for="inv-type">Asset type</label>
+                <select class="input" id="inv-type" name="asset_type"></select>
+                <span class="field-error" data-error-for="asset_type"></span>
+              </div>
+              <div class="field">
+                <label for="inv-units">Units</label>
+                <input class="input" id="inv-units" name="units" type="number" min="0.0001" step="any" />
+                <span class="field-error" data-error-for="units"></span>
+              </div>
+              <div class="field">
+                <label for="inv-avg">Average cost (₹)</label>
+                <input class="input" id="inv-avg" name="avg_cost" type="number" min="0" step="any" />
+                <span class="field-error" data-error-for="avg_cost"></span>
+              </div>
+              <div class="field">
+                <label for="inv-price">Current price (₹)</label>
+                <input class="input" id="inv-price" name="current_price" type="number" min="0" step="any" />
+                <span class="field-error" data-error-for="current_price"></span>
+              </div>
+            </div>
+            <button class="btn primary block" id="inv-submit" type="submit"><span class="material-symbols-outlined">add</span>Add holding</button>
+          </form>
+        </div>
+        <section class="card">
+          <h3 class="section-title">Holdings</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Holding</th><th>Type</th><th class="num">Units</th><th class="num">Avg cost</th>
+                  <th class="num">Current price</th><th class="num">Value</th><th class="num">Gain / loss</th><th class="num">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inv-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/currency.js"></script>
+  <script src="/js/inflation.js"></script>
+  <script src="/js/sip.js"></script>
+  <script src="/js/investments.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

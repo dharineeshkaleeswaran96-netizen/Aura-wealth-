@@ -1,0 +1,10 @@
+[
+  {"id": "h1", "name": "Nifty 50 Index Fund", "symbol": "NIFTYBEES", "asset_type": "Mutual Fund",
+   "units": 120, "avg_cost": 210.5, "current_price": 245.8},
+  {"id": "h2", "name": "HDFC Bank", "symbol": "HDFCBANK", "asset_type": "Equity",
+   "units": 40, "avg_cost": 1480, "current_price": 1625},
+  {"id": "h3", "name": "Sovereign Gold Bond 2029", "symbol": "SGB", "asset_type": "Gold",
+   "units": 10, "avg_cost": 6100, "current_price": 7350},
+  {"id": "h4", "name": "Fixed Deposit (12 months)", "symbol": "", "asset_type": "Cash & Deposits",
+   "units": 1, "avg_cost": 200000, "current_price": 208000}
+]
